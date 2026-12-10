@@ -1,0 +1,9 @@
+node_modules
+dist
+build
+coverage
+.next
+.expo
+.react-router
+*.lock
+yarn.lock

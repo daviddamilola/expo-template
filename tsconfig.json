@@ -1,0 +1,28 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    /**
+     * Expo compiles TypeScript with Babel, which erases types file-by-file and has no
+     * cross-file type information. `erasableSyntaxOnly` bans the TS features that need more than
+     * erasure — enums, namespaces, constructor parameter properties — so the type checker rejects
+     * them here instead of letting them fail at runtime inside a bundle.
+     */
+    "erasableSyntaxOnly": true,
+    /** Keeps type-only imports explicit, so Babel never emits an import that only carried types. */
+    "verbatimModuleSyntax": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    /**
+     * TypeScript 6 no longer pulls in every `@types/*` package automatically, so the Jest globals
+     * (`describe`, `it`, `expect`) have to be requested by name. Expo's own ambient types come in
+     * through the reference in `types/expo.d.ts` instead.
+     */
+    "types": ["jest"],
+    "paths": {
+      "@/*": ["./src/*"],
+      "@/assets/*": ["./assets/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}
